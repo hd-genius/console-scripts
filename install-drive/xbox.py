@@ -4,6 +4,7 @@ import shutil
 from urllib.request import urlretrieve
 from zipfile import ZipFile
 from _utils import select_drive, download_temp_file
+from _styles import style_text, Color
 
 file_url = 'https://www.xbox.com/xboxone/osu1'
 
@@ -12,6 +13,7 @@ def main():
     prepare_drive(drive_mount_path)
     downloaded_file_path = download_temp_file(file_url, "OSU1.zip")
     extract_contents(downloaded_file_path, drive_mount_path)
+    print(style_text('Installation drive successfully created.', color=Color.GREEN))
 
 def prepare_drive(mount_path):
     input('If you choose to proceed, all data on the selected drive will be deleted. Do you wish to continue?')
